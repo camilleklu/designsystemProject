@@ -1,0 +1,215 @@
+@reference "tailwindcss";
+
+/* =========================================================
+ A) THEME — on expose les noms attendus par Tailwind v4
+ (rend disponibles : bg-background, text-foreground,
+ border-border, ring-ring, bg-primary, text-primary-foreground, etc.)
+ ========================================================= */
+
+@theme {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+}
+/* Tailwind */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+ 1. TOKENS GLOBAUX
+ ========================= */
+:root {
+  /* 🎨 Palette principale (HEX) */
+  --color-primary: #131114 /* hsl(280, 8%, 7%) */; 
+  --color-primary-foreground: #FDFDFB /* 	hsl(60, 33%, 99%) */; 
+  --color-secondary: #75BB99 /* hsl(151, 34%, 60%) */; 
+  --color-tertiary: #232826 /* hsl(156, 7%, 15%) */; 
+  --color-muted: #FDFDFB /* 	hsl(60, 33%, 99%) */; 
+  --color-muted-foreground: #8C9C7C /*hsl(90, 14%, 55%)*/; 
+
+  /* ✅ Sémantique */
+  --color-success: #16a34a; /* hsl(142 76% 36%) */
+  --color-warning: #facc15; /* hsl(38 92% 50%) */
+  --color-danger: #ef4444; /* hsl(0 84% 60%) */
+
+  /* 🧱 Surface / background */
+  --color-bg: #FDFDFB /* 	hsl(60, 33%, 99%) */; 
+  --color-bg-subtle: #75BB99 /* hsl(151, 34%, 60%) */; 
+  --color-border: #232826 /* hsl(156, 7%, 15%) */; 
+  --color-ring: #232826 /* hsl(156, 7%, 15%) */; 
+
+  /* ✍️ Typo */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* ⭘ Rayons */
+  --radius-sm: 0.375rem;
+  --radius: 0.75rem;
+  --radius-lg: 1.5rem;
+
+  /* 💨 Ombres */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+  /* 🧩 Espacements internes “composant” */
+  --ds-gap-sm: 0.5rem;
+  --ds-gap: 1rem;
+  --ds-gap-lg: 1.5rem;
+
+}
+
+/* =========================
+ 2. BASE : on donne le ton
+ ========================= */
+
+@layer base {
+  /* Map runtime -> tokens consommés par @theme ci-dessus */
+
+  :root {
+    --background: var(--color-bg);
+    --foreground: #1e293b; /* hsl(222 47% 11%) */
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: #ffffff;
+    --tertiary: var(--color-tertiary);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --border: var(--color-border);
+    --ring: var(--color-ring);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    @apply border-border;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-slate-900;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    @apply text-black no-underline;
+  }
+
+  button {
+    font-family: inherit;
+  }
+}
+
+/* =========================
+ 3. COMPOSANTS DS
+ ========================= */
+
+@layer components {
+  .ds-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.995] bg-secondary text-primary-foreground;
+    padding: 0.55rem 1.1rem;
+    margin: 1rem 0;
+  }
+
+  .ds-btn:hover {
+    @apply bg-tertiary/90;
+  }
+  .ds-btn:disabled {
+    @apply opacity-50 pointer-events-none;
+  }
+  .ds-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-muted text-muted-foreground;
+    padding: 0.55rem 1.1rem;
+  }
+
+  .ds-card {
+    @apply bg-white border border-border rounded-xl;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ds-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: var(--ds-gap);
+  }
+
+  .ds-card-body {
+    padding: var(--ds-gap);
+  }
+  .ds-input {
+    @apply block w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent;
+  }
+
+  .ds-label {
+    @apply text-sm font-medium text-slate-900 mb-1;
+  }
+  .ds-badge {
+    @apply inline-flex items-center rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground;
+  }
+}
+/* =========================
+ 4. UTILITAIRES DS
+ ========================= */
+@layer utilities {
+  .shadow-ds {
+    box-shadow: var(--shadow);
+  }
+  .rounded-ds {
+    border-radius: var(--radius);
+  }
+  .rounded-ds-lg {
+    border-radius: var(--radius-lg);
+  }
+  .bg-surface {
+    background-color: var(--background);
+  }
+  /* Spacing utilities using design tokens */
+  .ds-p { padding: var(--ds-gap); }
+  .ds-p-sm { padding: var(--ds-gap-sm); }
+  .ds-p-lg { padding: var(--ds-gap-lg); }
+  .ds-pt { padding-top: var(--ds-gap); }
+  .ds-pb { padding-bottom: var(--ds-gap); }
+  .ds-pl { padding-left: var(--ds-gap); }
+  .ds-pr { padding-right: var(--ds-gap); }
+  .ds-stack > * + * { margin-top: var(--ds-gap); }
+
+  /* Margin utilities */
+  .ds-m { margin: var(--ds-gap); }
+  .ds-m-sm { margin: var(--ds-gap-sm); }
+  .ds-m-lg { margin: var(--ds-gap-lg); }
+  .ds-mt { margin-top: var(--ds-gap); }
+  .ds-mb { margin-bottom: var(--ds-gap); }
+  .ds-ml { margin-left: var(--ds-gap); }
+  .ds-mr { margin-right: var(--ds-gap); }
+  .ds-mx-auto { margin-left: auto; margin-right: auto; }
+}
